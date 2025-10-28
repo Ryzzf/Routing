@@ -12,14 +12,14 @@ class HalamanUtama extends StatelessWidget {
       appBar: AppBar(
         title: Text("Halaman Utama")
         ),
-
       body: ListView.builder(
         itemCount: menus.menu.length,
         itemBuilder: (context, index) {
           return Card(
-            child: ListTile(
-              title: Text(menus.menu[index]),
-              subtitle: Text(menus.harga[index].toString()),
+            margin: EdgeInsets.all(10),
+            child: InkWell(
+              hoverColor: const Color.fromARGB(255, 102, 98, 98),
+              splashColor: const Color.fromARGB(255, 136, 84, 84),
               onTap: () {
                 Navigator.push(
                   context, MaterialPageRoute(
@@ -30,7 +30,19 @@ class HalamanUtama extends StatelessWidget {
                     )
                   );
               },
+              child: ListTile(
+                leading: Icon(
+                  Icons.private_connectivity_rounded,
+                  color: Colors.amber,
+                ),
+              title: Text(menus.menu[index]),
+              subtitle: Text(menus.harga[index]),
+              trailing: Icon(
+                Icons.chevron_right_rounded,
+                color: Colors.black,
+              ),
             ),
+            )
 
           );
       }
