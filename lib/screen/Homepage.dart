@@ -8,45 +8,52 @@ class HalamanUtama extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var menus = Makanan();
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("Halaman Utama")
-        ),
+        title: const Text("Daftar Menu Makanan"),
+        backgroundColor: Colors.orangeAccent,
+        centerTitle: true,
+      ),
       body: ListView.builder(
         itemCount: menus.menu.length,
         itemBuilder: (context, index) {
           return Card(
-            margin: EdgeInsets.all(10),
+            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            elevation: 3,
             child: InkWell(
-              hoverColor: const Color.fromARGB(255, 102, 98, 98),
-              splashColor: const Color.fromARGB(255, 136, 84, 84),
+              hoverColor: const Color.fromARGB(255, 140, 140, 140),
+              splashColor: const Color.fromARGB(255, 0, 0, 0),
               onTap: () {
                 Navigator.push(
-                  context, MaterialPageRoute(
+                  context,
+                  MaterialPageRoute(
                     builder: (context) => HalamanDetail(
-                      menu: menus.menu[index], 
-                      harga: menus.harga[index]
-                      ),
-                    )
-                  );
+                      menu: menus.menu[index],
+                      harga: menus.harga[index],
+                    ),
+                  ),
+                );
               },
               child: ListTile(
-                leading: Icon(
-                  Icons.private_connectivity_rounded,
-                  color: Colors.amber,
+                leading: const Icon(
+                  Icons.restaurant_menu,
+                  color: Colors.deepOrange,
                 ),
-              title: Text(menus.menu[index]),
-              subtitle: Text(menus.harga[index]),
-              trailing: Icon(
-                Icons.chevron_right_rounded,
-                color: Colors.black,
+                title: Text(
+                  menus.menu[index],
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: Text('Rp ${menus.harga[index]}'),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.grey,
+                ),
               ),
             ),
-            )
-
           );
-      }
-     ),
+        },
+      ),
     );
   }
 }
